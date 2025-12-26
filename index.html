@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Mock Test - Part 6</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f2f1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #00695c, #00897b); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2dfdb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80cbc4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #00695c; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e0f2f1; border-color: #00695c; }
+        #submit-btn { width: 100%; padding: 15px; background: #00695c; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #00695c; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #e0f2f1; border-radius: 5px; font-size: 0.95rem; color: #004d40; border: 1px dashed #00695c; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #00695c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Maths Paper-2: Part 6</h1>
+        <p>Geometry-1: Lines, Angles & Triangles (రేఖలు, కోణాలు & త్రిభుజాలు)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #004d40; font-size: 1.2rem;">Time Left: 45:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your Result / మీ ఫలితం</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The sum of angles in a triangle is: | త్రిభుజంలోని మూడు కోణాల మొత్తం ఎంత?", options: ["90 degrees", "180 degrees", "270 degrees", "360 degrees"], correct: 1, exp: "The sum of interior angles of any triangle is always 180. | వివరణ: ఏ త్రిభుజంలోనైనా అంతర కోణాల మొత్తం ఎల్లప్పుడూ 180 డిగ్రీలు." },
+        { q: "2. An angle which is exactly 90 degrees is called: | కచ్చితంగా 90 డిగ్రీలు ఉండే కోణాన్ని ఏమంటారు?", options: ["Acute angle | అల్ప కోణం", "Obtuse angle | అధిక కోణం", "Right angle | లంబ కోణం", "Reflex angle"], correct: 2, exp: "An angle of 90 is a right angle. | వివరణ: 90 డిగ్రీల కోణాన్ని లంబ కోణం అంటారు." },
+        { q: "3. If two angles are supplementary, their sum is: | రెండు కోణాలు సంపూరక కోణాలైతే, వాటి మొత్తం ఎంత?", options: ["90", "180", "360", "270"], correct: 1, exp: "Supplementary angles add up to 180. Complementary add up to 90. | వివరణ: సంపూరక కోణాల మొత్తం 180. పూరక కోణాల మొత్తం 90." },
+        { q: "4. A triangle having all three sides equal is: | మూడు భుజాలు సమానంగా ఉన్న త్రిభుజం ఏది?", options: ["Scalene | విషమబాహు", "Isosceles | సమద్విబాహు", "Equilateral | సమబాహు", "Right-angled"], correct: 2, exp: "Equi-lateral means all sides equal. | వివరణ: మూడు భుజాలు సమానంగా ఉంటే అది సమబాహు త్రిభుజం." },
+        { q: "5. Find the complement of 40 degrees: | 40 డిగ్రీల యొక్క పూరక కోణం ఎంత?", options: ["50", "140", "60", "90"], correct: 0, exp: "Complementary angles: 90 - 40 = 50. | వివరణ: పూరక కోణం కావాలంటే 90 నుండి తీసివేయాలి: 90 - 40 = 50." },
+        { q: "6. How many medians does a triangle have? | ఒక త్రిభుజానికి ఎన్ని మధ్యగత రేఖలు (Medians) ఉంటాయి?", options: ["1", "2", "3", "Infinite"], correct: 2, exp: "A triangle has 3 vertices, so 3 medians can be drawn. | వివరణ: త్రిభుజానికి 3 శీర్షాల నుండి 3 మధ్యగత రేఖలు గీయవచ్చు." },
+        { q: "7. The point where the three altitudes of a triangle meet is: | త్రిభుజ ఉన్నతులు (Altitudes) ఖండించుకునే బిందువును ఏమంటారు?", options: ["Centroid | గురుత్వ కేంద్రం", "Orthocentre | లంబ కేంద్రం", "Incentre | అంతర కేంద్రం", "Circumcentre"], correct: 1, exp: "Altitudes meet at Orthocentre. | వివరణ: ఉన్నతులు లంబ కేంద్రం (Orthocentre) వద్ద కలుస్తాయి." },
+        { q: "8. If two sides of a triangle are 5cm and 8cm, the third side must be: | త్రిభుజం రెండు భుజాలు 5సెం.మీ, 8సెం.మీ అయితే, మూడవ భుజం తప్పనిసరిగా:", options: ["Greater than 13", "Less than 3", "Between 3 and 13 | 3 మరియు 13 మధ్య", "Exactly 3"], correct: 2, exp: "Third side must be > difference (3) and < sum (13). | వివరణ: త్రిభుజంలో రెండు భుజాల మొత్తం మూడవ భుజం కంటే ఎక్కువ ఉండాలి (8-5=3, 8+5=13)." },
+        { q: "9. An angle greater than 180 but less than 360 is: | 180 కంటే ఎక్కువ, 360 కంటే తక్కువ ఉన్న కోణం ఏది?", options: ["Obtuse | అధిక కోణం", "Reflex angle | పరావర్తన కోణం", "Straight angle", "Complete angle"], correct: 1, exp: "Angles between 180 and 360 are reflex angles. | వివరణ: 180 మరియు 360 మధ్య కోణాన్ని పరావర్తన కోణం అంటారు." },
+        { q: "10. In a right-angled triangle, if base is 3 and height is 4, hypotenuse is: | లంబకోణ త్రిభుజంలో భూమి 3, ఎత్తు 4 అయితే కర్ణం పొడవు ఎంత?", options: ["5", "7", "25", "12"], correct: 0, exp: "Pythagoras theorem: sqrt(3^2 + 4^2) = sqrt(9 + 16) = 5. | వివరణ: పైథాగరస్ సిద్ధాంతం ప్రకారం కర్ణం 5." },
+        { q: "11. Vertically opposite angles are always: | శీర్షాభిముఖ కోణాలు ఎల్లప్పుడూ ఎలా ఉంటాయి?", options: ["Supplementary", "Complementary", "Equal | సమానం", "Different"], correct: 2, exp: "When two lines intersect, opposite angles are equal. | వివరణ: రెండు రేఖలు ఖండించుకున్నప్పుడు ఎదురెదురు కోణాలు సమానం." },
+        { q: "12. The supplement of 110 degrees is: | 110 డిగ్రీల యొక్క సంపూరక కోణం ఎంత?", options: ["70", "80", "90", "180"], correct: 0, exp: "180 - 110 = 70. | వివరణ: సంపూరక కోణం కోసం 180 నుండి తీసివేయాలి." },
+        { q: "13. A triangle cannot have more than one ____ angle. | త్రిభుజంలో ఒకటి కంటే ఎక్కువ ____ కోణాలు ఉండవు.", options: ["Acute | అల్ప", "Interior", "Right | లంబ", "None"], correct: 2, exp: "If there are two 90 degree angles, the sum already reaches 180 without the 3rd angle. | వివరణ: త్రిభుజంలో గరిష్టంగా ఒకే లంబ కోణం ఉండగలదు." },
+        { q: "14. Two lines in a plane that never meet are: | ఒకే తలంలో ఉండి ఎన్నడూ ఖండించుకోని రేఖలు ఏవి?", options: ["Intersecting", "Perpendicular", "Parallel | సమాంతర రేఖలు", "Transversal"], correct: 2, exp: "Parallel lines have a constant distance and never meet. | వివరణ: సమాంతర రేఖల మధ్య దూరం సమానంగా ఉంటుంది మరియు అవి ఎన్నడూ కలువు." },
+        { q: "15. Exterior angle of a triangle is equal to: | త్రిభుజ బాహ్య కోణం దేనికి సమానం?", options: ["Sum of adjacent angles", "Sum of opposite interior angles | అంతరాభిముఖ కోణాల మొత్తం", "180 degrees", "90 degrees"], correct: 1, exp: "Exterior angle = sum of two non-adjacent interior angles. | వివరణ: బాహ్య కోణం దానికి ఎదురుగా ఉండే రెండు అంతర కోణాల మొత్తానికి సమానం." },
+        { q: "16. In an isosceles triangle, if vertex angle is 40, base angles are: | సమద్విబాహు త్రిభుజంలో శీర్ష కోణం 40 అయితే, భూమి కోణాలు ఎంత?", options: ["70, 70", "40, 40", "140, 140", "60, 60"], correct: 0, exp: "(180 - 40) / 2 = 140 / 2 = 70. | వివరణ: మిగిలిన 140 డిగ్రీలు రెండు సమాన కోణాల మధ్య పంచబడుతుంది." },
+        { q: "17. A line segment joining a vertex to the midpoint of opposite side is: | శీర్షం నుండి ఎదుటి భుజం మధ్యబిందువుకు గీసిన రేఖను ఏమంటారు?", options: ["Altitude", "Median | మధ్యగత రేఖ", "Bisector", "Perpendicular"], correct: 1, exp: "This is the definition of a Median. | వివరణ: ఇది మధ్యగత రేఖ యొక్క నిర్వచనం." },
+        { q: "18. How many degrees are in a straight angle? | సరళ కోణం ఎన్ని డిగ్రీలకు సమానం?", options: ["90", "180", "270", "360"], correct: 1, exp: "A straight line forms an angle of 180. | వివరణ: సరళ రేఖపై ఏర్పడే కోణం 180 డిగ్రీలు." },
+        { q: "19. The centroid divides each median in the ratio: | గురుత్వ కేంద్రం మధ్యగత రేఖను ఏ నిష్పత్తిలో విభజిస్తుంది?", options: ["1:1", "1:2", "2:1", "3:1"], correct: 2, exp: "Centroid divides median in 2:1 ratio from vertex. | వివరణ: శీర్షం వైపు నుండి 2:1 నిష్పత్తిలో విభజిస్తుంది." },
+        { q: "20. Angles of a triangle are in 1:2:3 ratio. Find largest angle: | త్రిభుజ కోణాలు 1:2:3 నిష్పత్తిలో ఉంటే, పెద్ద కోణం ఎంత?", options: ["30", "60", "90", "120"], correct: 2, exp: "Total parts = 6. 180/6 = 30. Largest = 3 * 30 = 90. | వివరణ: మొత్తం 6 భాగాలు 180 కి సమానం. ఒక భాగం 30, కావున పెద్ద కోణం 90." },
+        { q: "21. If two lines are cut by a transversal, alternate interior angles are: | సమాంతర రేఖలను ఒక తిర్యగ్రేఖ ఖండించినప్పుడు, ఏకాంతర అంతర కోణాలు ఎలా ఉంటాయి?", options: ["Equal | సమానం", "Supplementary", "90 degrees", "Zero"], correct: 0, exp: "For parallel lines, alternate interior angles are equal. | వివరణ: సమాంతర రేఖల వద్ద ఏకాంతర కోణాలు సమానం." },
+        { q: "22. Sum of two sides of a triangle is ____ the third side. | త్రిభుజంలో రెండు భుజాల మొత్తం మూడవ భుజం కంటే ____ ఉండాలి.", options: ["Less than", "Equal to", "Greater than | ఎక్కువ", "None"], correct: 2, exp: "Basic triangle inequality theorem. | వివరణ: ఇది త్రిభుజ అసమానత్వ నియమం." },
+        { q: "23. An acute-angled triangle has: | అల్పకోణ త్రిభుజంలో కోణాలు ఎలా ఉంటాయి?", options: ["One angle < 90", "All angles < 90 | అన్ని కోణాలు 90 కంటే తక్కువ", "One angle = 90", "Sum of angles < 180"], correct: 1, exp: "All interior angles must be less than 90. | వివరణ: మూడు కోణాలు కూడా 90 డిగ్రీల కంటే తక్కువ ఉండాలి." },
+        { q: "24. Circumcentre of a right-angled triangle lies on: | లంబకోణ త్రిభుజ పరికేంద్రం ఎక్కడ ఉంటుంది?", options: ["Inside triangle", "Outside triangle", "Midpoint of hypotenuse | కర్ణం మధ్య బిందువు వద్ద", "Vertex with right angle"], correct: 2, exp: "Fact about circumcentre of right triangles. | వివరణ: లంబకోణ త్రిభుజంలో కర్ణం మధ్యబిందువే పరికేంద్రం అవుతుంది." },
+        { q: "25. Two triangles are congruent if they have the same: | రెండు త్రిభుజాలు సర్వసమానం కావాలంటే వాటికి ఏమి ఉండాలి?", options: ["Shape | ఆకారం", "Size | పరిమాణం", "Both shape and size | ఆకారం మరియు పరిమాణం", "Color"], correct: 2, exp: "Congruence means identical in all aspects. | వివరణ: సర్వసమానం అంటే ఆకారం, పరిమాణం రెండూ ఒకేలా ఉండాలి." },
+        { q: "26. Angle of an equilateral triangle is: | సమబాహు త్రిభుజంలో ప్రతి కోణం ఎంత?", options: ["45", "60", "90", "120"], correct: 1, exp: "180 / 3 = 60 degrees. | వివరణ: మూడు భుజాలు సమానం కాబట్టి, మూడు కోణాలు 60 డిగ్రీలు ఉంటాయి." },
+        { q: "27. SSA is a criterion for congruence of triangles. | SSA అనేది త్రిభుజాల సర్వసమానత్వానికి ఒక నియమం.", options: ["True | నిజం", "False | అబద్ధం", "Sometimes", "Only for isosceles"], correct: 1, exp: "SSA is not a valid congruence rule. Valid rules: SAS, ASA, SSS, RHS. | వివరణ: SSA నియమం చెల్లదు. SAS, ASA వంటివి మాత్రమే చెల్లుతాయి." },
+        { q: "28. An obtuse angle is: | అధిక కోణం అంటే ఏమిటి?", options: ["Exactly 180", "Between 90 and 180 | 90 మరియు 180 మధ్య", "Less than 90", "Exactly 360"], correct: 1, exp: "Definition of an obtuse angle. | వివరణ: 90 కంటే ఎక్కువ, 180 కంటే తక్కువ ఉన్న కోణం." },
+        { q: "29. If x and 2x are complementary angles, find x: | x మరియు 2x లు పూరక కోణాలైతే, x విలువ ఎంత?", options: ["30", "60", "45", "90"], correct: 0, exp: "x + 2x = 90 => 3x = 90 => x = 30. | వివరణ: పూరక కోణాల మొత్తం 90 కావున x = 30." },
+        { q: "30. A line that intersects two or more lines at distinct points is: | రెండు లేదా అంతకంటే ఎక్కువ రేఖలను ఖండించే రేఖను ఏమంటారు?", options: ["Parallel", "Perpendicular", "Transversal | తిర్యగ్రేఖ", "Median"], correct: 2, exp: "Definition of a Transversal line. | వివరణ: దీనిని తిర్యగ్రేఖ అని పిలుస్తారు." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Explanation / వివరణ:</strong><br>${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
